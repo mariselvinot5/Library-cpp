@@ -1,0 +1,149 @@
+#include <iostream>
+using namespace std;
+
+class Library
+{
+private:
+    int bookId;
+    string title, author, memberName;
+    bool issued;
+
+public:
+    void addBook()
+    {
+        cout << "Enter Book ID: ";
+        cin >> bookId;
+
+        cin.ignore();
+
+        cout << "Enter Book Title: ";
+        getline(cin, title);
+
+        cout << "Enter Author Name: ";
+        getline(cin, author);
+
+        issued = false;
+
+        cout << "\nBook Added Successfully\n";
+    }
+
+    void issueBook()
+    {
+        if (issued == false)
+        {
+            cin.ignore();
+
+            cout << "Enter Member Name: ";
+            getline(cin, memberName);
+
+            issued = true;
+
+            cout << "Book Issued Successfully\n";
+        }
+        else
+        {
+            cout << "Book Already Issued\n";
+        }
+    }
+
+    void returnBook()
+    {
+        if (issued == true)
+        {
+            issued = false;
+
+            cout << "Book Returned Successfully\n";
+        }
+        else
+        {
+            cout << "Book is Not Issued\n";
+        }
+    }
+
+    void searchBook()
+    {
+        string search;
+
+        cin.ignore();
+
+        cout << "Enter Book Title: ";
+        getline(cin, search);
+
+        if (search == title)
+        {
+            cout << "\nBook Found\n";
+            displayBook();
+        }
+        else
+        {
+            cout << "Book Not Found\n";
+        }
+    }
+
+    void displayBook()
+    {
+        cout << "\nBook ID : " << bookId;
+        cout << "\nTitle   : " << title;
+        cout << "\nAuthor  : " << author;
+
+        if (issued)
+            cout << "\nStatus  : Issued";
+        else
+            cout << "\nStatus  : Available";
+
+        cout << endl;
+    }
+};
+
+int main()
+{
+    Library l;
+    int choice;
+
+    do
+    {
+        cout << "\n===== LIBRARY MANAGEMENT SYSTEM =====\n";
+        cout << "1. Add Book\n";
+        cout << "2. Issue Book\n";
+        cout << "3. Return Book\n";
+        cout << "4. Search Book\n";
+        cout << "5. Display Book\n";
+        cout << "6. Exit\n";
+
+        cout << "Enter Choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+        case 1:
+            l.addBook();
+            break;
+
+        case 2:
+            l.issueBook();
+            break;
+
+        case 3:
+            l.returnBook();
+            break;
+
+        case 4:
+            l.searchBook();
+            break;
+
+        case 5:
+            l.displayBook();
+            break;
+
+        case 6:
+            cout << "Program Exited";
+            break;
+
+        default:
+            cout << "Invalid Choice";
+        }
+
+    } while (choice != 6);
+
+    return 0;
+}
